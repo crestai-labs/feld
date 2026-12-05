@@ -495,20 +495,8 @@ body {
   width: 32px;
   height: 32px;
   flex: none;
-  background: var(--panel) url("../assets/feld-logo-light.png") center / cover no-repeat;
+  background: url("../assets/feld-logo.png") center / cover no-repeat;
   border-radius: 7px;
-}
-
-:root[data-theme="dark"] .sidebar__feld-logo {
-  background-color: var(--dark-bg);
-  background-image: url("../assets/feld-logo-dark.png");
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .sidebar__feld-logo {
-    background-color: var(--dark-bg);
-    background-image: url("../assets/feld-logo-dark.png");
-  }
 }
 
 .sidebar__brand-name {

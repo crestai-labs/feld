@@ -138,8 +138,8 @@ mod tests {
 
     fn logo() -> String {
         Assets::iter()
-            .find(|path| path.starts_with("assets/feld-logo-dark-") && path.ends_with(".png"))
-            .expect("the build has the dark logo")
+            .find(|path| path.starts_with("assets/feld-logo-") && path.ends_with(".png"))
+            .expect("the build has the logo")
             .into_owned()
     }
 

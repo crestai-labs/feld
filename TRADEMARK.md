@@ -1,6 +1,6 @@
 # Trademark
 
-The "Feld" name and logo ([`feld-logo-light.png`](docs/assets/feld-logo-light.png), [`feld-logo-dark.png`](docs/assets/feld-logo-dark.png)) are trademarks of CrestAI LLC. Use of the code is governed by the [Apache License 2.0](LICENSE). The logo image files are outside the scope of the Apache License and are governed by this document.
+The "Feld" name and logo ([`feld-logo.png`](docs/assets/feld-logo.png)) are trademarks of CrestAI LLC. Use of the code is governed by the [Apache License 2.0](LICENSE). The logo image files are outside the scope of the Apache License and are governed by this document.
 
 ## Usage rules
 
