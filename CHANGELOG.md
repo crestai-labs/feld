@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.1
+
+### Highlights
+
+- Feld has a new logo, and a Web UI added to the iOS Home Screen shows it as its icon.
+- The bundled SQLite, `url` and `react-router` move to versions without the reported vulnerabilities.
+
+### Changed
+
+- **webui, docs**: the logo is one image, `feld-logo.png`, in place of the light and dark pair. The sidebar, the favicon and the READMEs show it (#50)
+
+### Fixed
+
+- **webui**: "Add to Home Screen" on iOS draws the Feld logo as the icon (#50)
+- **daemon, cli**: rusqlite 0.43 bundles a SQLite without CVE-2026-119375 (RUSTSEC-2026-0459), and `url` 2.5.9 fixes a stack overflow in `Url::origin()` (RUSTSEC-2026-0592) (#51)
+- **webui**: `react-router` 8.5.3 fixes two reported vulnerabilities (#51)
+
 ## 0.3.0
 
 ### Highlights
