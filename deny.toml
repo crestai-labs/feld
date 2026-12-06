@@ -6,6 +6,10 @@ exclude-dev = true
 
 # A crate with a vulnerability reported in the RustSec advisory database stops the release.
 [advisories]
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained and has no vulnerability reported; Feld moves to another time library" },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz is unmaintained and has no vulnerability reported; Feld moves to another time library" },
+]
 
 # The licenses are the `accepted` of `about.toml`.
 [licenses]
