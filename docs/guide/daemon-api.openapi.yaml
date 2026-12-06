@@ -1596,7 +1596,7 @@ paths:
               - app.js
               - app.css
               - index.html
-              - assets/feld-logo-dark-<hash>.png
+              - assets/feld-logo-<hash>.png
               - daemon
               - settings
       responses:

@@ -1,6 +1,5 @@
 <p align="center">
-  <img src="docs/assets/feld-logo-light.png#gh-light-mode-only" alt="Feld" width="160" />
-  <img src="docs/assets/feld-logo-dark.png#gh-dark-mode-only" alt="Feld" width="160" />
+  <img src="docs/assets/feld-logo.png" alt="Feld" width="160" />
 </p>
 
 <h1 align="center">Feld</h1>
