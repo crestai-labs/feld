@@ -751,15 +751,16 @@ fn receiver() -> Result<PathBuf> {
 }
 
 /// A test runs as its own executable, so the launch script takes its environment from the
-/// Plugin executable `cargo` builds beside the test's `deps` directory.
+/// Plugin executable `cargo` builds: the file of this package's name in the nearest
+/// directory above the test, wherever `cargo` keeps the test under the profile directory.
 #[cfg(test)]
 fn receiver() -> Result<PathBuf> {
     let test = std::env::current_exe().map_err(HerdrProviderError::LaunchEnv)?;
     Ok(test
-        .parent()
-        .and_then(std::path::Path::parent)
-        .expect("the target directory")
-        .join(env!("CARGO_PKG_NAME")))
+        .ancestors()
+        .map(|directory| directory.join(env!("CARGO_PKG_NAME")))
+        .find(|path| path.is_file())
+        .expect("the Plugin executable is built"))
 }
 
 /// The exit code the launch script wrote into the pane's terminal title.
