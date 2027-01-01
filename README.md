@@ -167,6 +167,8 @@ No. Feld keeps them running as they are and adds a control plane around them.
 
 ## Documentation
 
+Read the guides, the concepts, and the references on the [documentation site](https://crestai-labs.github.io/feld/).
+
 | Document | Contents |
 |---|---|
 | [Quickstart](docs/guide/quickstart.md) | The guide to read first |

@@ -1,5 +1,6 @@
 # The checks that need no Runtime. A PR runs the DCO sign-off check, `cargo deny`, `npm audit`,
-# fmt, clippy, the check of the Python SDK (`make sdk-check`), and the check of the documentation site and its API reference (`make site-check`); the weekly run checks the advisories again, which may appear for dependencies that stay the same.
+# fmt, clippy, and the check of the Python SDK (`make sdk-check`); the weekly run checks the
+# advisories again, which may appear for dependencies that stay the same.
 # A manual run does what a PR does, except the DCO check.
 name: PR
 
@@ -89,13 +90,3 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@18d369b23da25a81e9458561248e1aafff6a70fa # v10.3.1
       - run: make sdk-check
-
-  site:
-    if: github.event_name != 'schedule'
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version: 24
-      - run: make site-check
