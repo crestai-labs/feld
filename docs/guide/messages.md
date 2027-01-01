@@ -1,6 +1,6 @@
 # Sending Messages
 
-A [Message](../spec/concepts/glossary.md#message) goes to an Actor's mailbox. An Actor without a running Session keeps it there, and its next Session reads it.
+A [Message](../spec/concepts/glossary.md#message) goes to an Actor's mailbox. An Actor without a running Session keeps it there for its next Session.
 
 ## Send
 
@@ -26,7 +26,7 @@ CLI reference: [`feld message list`](cli.md#feld-message-list), [`feld message g
 
 ## Receive in a program
 
-A program running in a Session, such as a Job, takes the Messages of its own Actor.
+A program running in a Session, such as a Job, takes the Messages of its own Actor with a command. They stay `waiting` until it does.
 
 ```sh
 feld self message recv --wait
