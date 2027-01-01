@@ -1,0 +1,15 @@
+{
+  "home.title": { "message": "Feld ドキュメント" },
+  "home.lead": {
+    "message": "Feld は、Harness 非依存な Agent Loop Control Plane です。Coding Agent のそれぞれの Session を見える状態に保ち、Agent 同士の連携と人による制御を支えます。"
+  },
+  "home.start": { "message": "はじめる" },
+  "home.quickstart": { "message": "Claude Code を attach し、Agent を起動し、Message を送り、Job を動かします。" },
+  "home.concepts": { "message": "Feld を構成する概念と、内部の仕組み。" },
+  "home.guides": {
+    "message": "Actor を宣言し、Message を交わし、Job を Schedule で動かし、Web UI と Python SDK を使います。"
+  },
+  "home.operations": { "message": "daemon の運用、Sign in、アップグレード、Feld が保存するもの。" },
+  "home.cli": { "message": "feld のすべてのコマンドと、そのオプションと出力（英語）。" },
+  "home.api": { "message": "daemon の HTTP API（英語）。" }
+}
