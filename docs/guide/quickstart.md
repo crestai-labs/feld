@@ -1,6 +1,6 @@
 # Quickstart
 
-English · <a href="quickstart.zh-CN.md">简体中文</a> · <a href="quickstart.ja.md">日本語</a>
+English · [简体中文](quickstart.zh-CN.md) · [日本語](quickstart.ja.md)
 
 Attach the Claude Code you already use to Feld, then ask it to start another agent, send that agent a Message, and run a Job. It takes about 10 minutes.
 

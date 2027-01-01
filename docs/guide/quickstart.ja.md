@@ -1,6 +1,6 @@
 # Quickstart
 
-<a href="quickstart.md">English</a> · <a href="quickstart.zh-CN.md">简体中文</a> · 日本語
+[English](quickstart.md) · [简体中文](quickstart.zh-CN.md) · 日本語
 
 いつも使っている Claude Code を Feld に attach し、そこから別の Agent を起動し、その Agent に Message を送り、Job を動かします。所要時間は 10 分ほどです。
 

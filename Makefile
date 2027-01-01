@@ -1,4 +1,4 @@
-.PHONY: build release web web-dist web-types sdk sdk-check test check
+.PHONY: build release web web-dist web-types sdk sdk-check site test check
 # Every crate of the workspace: `feld` and the `feld-plugin-<name>` executables that
 # `feld init` finds beside it.
 build:
@@ -36,6 +36,14 @@ sdk-check: sdk
 	! git ls-files --others --exclude-standard -- sdk/python/src | grep .
 	uv --directory sdk/python run --frozen --quiet mypy
 	uv --directory sdk/python run --frozen --quiet pytest -q
+
+# The documentation site, built from docs/ into website/build. A broken link fails the build.
+site: website/node_modules/.package-lock.json
+	npm --prefix website run --silent types
+	npm --prefix website run --silent build
+
+website/node_modules/.package-lock.json: website/package-lock.json
+	npm --prefix website ci --silent
 
 web/node_modules/.package-lock.json: web/package-lock.json
 	npm --prefix web ci --silent

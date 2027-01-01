@@ -3,4 +3,7 @@
 /node_modules/
 /web/node_modules/
 /web/tools/*/node_modules/
+/website/node_modules/
+/website/.docusaurus/
+/website/build/
 .DS_Store

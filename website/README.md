@@ -1,0 +1,29 @@
+# Documentation site
+
+The [Docusaurus](https://docusaurus.io/) site of Feld's documentation. Its pages are the Markdown in [`docs/guide/`](../docs/guide/) and [`docs/spec/`](../docs/spec/), read in place, so a document is edited there.
+
+```sh
+npm --prefix website ci      # once
+npm --prefix website start   # dev server at http://localhost:3000/feld/
+make site                    # type-check and build into website/build; a broken link or anchor fails it
+```
+
+## Layout
+
+- `docusaurus.config.ts`: the site, its menus, and which documents it takes
+- `sidebars.ts`: one sidebar per menu. A new document is added here
+- `plugins/repository-links.ts`: points links to repository files outside the site at GitHub
+- `plugins/github-alerts.ts`: draws GitHub alerts (`> [!NOTE]`) as admonitions
+- `src/`: the top page and the styles
+
+Images come from `docs/assets/`. A `.md` file is read as CommonMark, the way GitHub renders it.
+
+## Adding a language
+
+English is the default. To add a language, add it to `i18n.locales` in `docusaurus.config.ts`, and place each translated page at the path of its original under `docs/`:
+
+```text
+website/i18n/<locale>/docusaurus-plugin-content-docs/current/guide/quickstart.md
+```
+
+A translation keeps the relative links of its original and the anchors of its headings (`## インストール {#install}`). A page without a translation shows the English. `npm --prefix website run docusaurus write-translations -- --locale <locale>` writes the files for the strings of the menus and the theme.
