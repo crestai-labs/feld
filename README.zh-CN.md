@@ -167,6 +167,8 @@ macOS（Apple Silicon）和 Linux（x86_64）。详见[支持的产品](#支持�
 
 ## 文档
 
+指南、概念和参考可在[文档网站](https://crestai-labs.github.io/feld/)（英文）上阅读。
+
 | 文档 | 内容 |
 |---|---|
 | [Quickstart](docs/guide/quickstart.zh-CN.md) | 首先阅读的入门指南 |

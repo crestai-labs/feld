@@ -78,9 +78,11 @@ The minimum versions are the defaults of the workflow inputs, and each product c
 
 | Trigger | Checks |
 |---|---|
-| PR | DCO sign-off line, `cargo deny check advisories licenses`, `npm --prefix web audit`, `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `make sdk-check`, `make site` |
-| Manual run (`gh workflow run pr.yml --ref <branch>`) | `cargo deny check advisories licenses`, `npm --prefix web audit`, `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `make sdk-check`, `make site` |
+| PR | DCO sign-off line, `cargo deny check advisories licenses`, `npm --prefix web audit`, `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `make sdk-check` |
+| Manual run (`gh workflow run pr.yml --ref <branch>`) | `cargo deny check advisories licenses`, `npm --prefix web audit`, `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `make sdk-check` |
 | Every Monday at 00:00 (UTC) | `cargo deny check advisories`, `npm --prefix web audit` |
+
+`.github/workflows/pages.yml` builds the documentation site with `make site` on every PR. A push to main, or a manual run on main (`gh workflow run pages.yml`), also deploys it to <https://crestai-labs.github.io/feld/>.
 
 ## Filing issues
 

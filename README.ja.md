@@ -167,6 +167,8 @@ WSL2 の中で使えます。Native 対応は検討中です。
 
 ## ドキュメント
 
+ガイド、概念、リファレンスは[ドキュメントサイト](https://crestai-labs.github.io/feld/)（英語）で読めます。
+
 | 文書 | 内容 |
 |---|---|
 | [Quickstart](docs/guide/quickstart.ja.md) | 最初に読む手引き |
