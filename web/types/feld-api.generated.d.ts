@@ -2814,7 +2814,7 @@ export interface operations {
                 "application/json": {
                     /**
                      * Format: date-time
-                     * @description When the label lapses. Omitted
+                     * @description When the label lapses. Omitted, it stays until cleared
                      */
                     until?: string;
                     reason?: string;
