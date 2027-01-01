@@ -56,11 +56,13 @@ const config: Config = {
         docs: {
           path: "../docs",
           routeBasePath: "/",
-          include: ["guide/*.md", "spec/concepts/**/*.md", "spec/design/**/*.md"],
+          include: ["guide/*.md", "guide/api/*.md", "spec/concepts/**/*.md", "spec/design/**/*.md"],
           // The index of the directory on GitHub, and the translations GitHub shows.
           exclude: ["guide/README.md", "guide/*.ja.md", "guide/*.zh-CN.md"],
           sidebarPath: "./sidebars.ts",
-          editUrl: ({ docPath }) => `${repository}/edit/main/docs/${docPath}`,
+          // The pages of `guide/api/` are generated from the definition.
+          editUrl: ({ docPath }) =>
+            `${repository}/edit/main/docs/${docPath.startsWith("guide/api/") ? "guide/daemon-api.openapi.yaml" : docPath}`,
           beforeDefaultRemarkPlugins: [[repositoryLinks, { repository }], githubAlerts],
         },
         blog: false,

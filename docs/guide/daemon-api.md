@@ -1,6 +1,6 @@
 # daemon API
 
-The HTTP + JSON API that feld daemon provides. It consists of two surfaces, the [Control API](../spec/concepts/glossary.md#control-api) and the [Runtime API](../spec/concepts/glossary.md#runtime-api), and the CLI ([`cli.md`](cli.md)), Web UI, Runtime Adapters, and Collector all reach the daemon through this API. The request, response, and errors of each API are in the OpenAPI definition [`daemon-api.openapi.yaml`](daemon-api.openapi.yaml); the `feld-daemon` tests check it against the routes, and Web UI type generation checks it against the schema. This document describes the rules common to the API. Concepts and terms follow [`concepts/glossary.md`](../spec/concepts/glossary.md).
+The HTTP + JSON API that feld daemon provides. It consists of two surfaces, the [Control API](../spec/concepts/glossary.md#control-api) and the [Runtime API](../spec/concepts/glossary.md#runtime-api), and the CLI ([`cli.md`](cli.md)), Web UI, Runtime Adapters, and Collector all reach the daemon through this API. The request, response, and errors of each API are in the [API reference](api/README.md), generated from the OpenAPI definition [`daemon-api.openapi.yaml`](daemon-api.openapi.yaml); the `feld-daemon` tests check it against the routes, and Web UI type generation checks it against the schema. This document describes the rules common to the API. Concepts and terms follow [`concepts/glossary.md`](../spec/concepts/glossary.md).
 
 ## Common conventions
 

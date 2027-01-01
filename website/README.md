@@ -5,13 +5,14 @@ The [Docusaurus](https://docusaurus.io/) site of Feld's documentation. Its pages
 ```sh
 npm --prefix website ci      # once
 npm --prefix website start   # dev server at http://localhost:3000/feld/
-make site                    # type-check and build into website/build; a broken link or anchor fails it
+make site                    # generate the API reference, type-check and build into website/build; a broken link or anchor fails it
 ```
 
 ## Layout
 
 - `docusaurus.config.ts`: the site, its menus, and which documents it takes
 - `sidebars.ts`: one sidebar per menu. A new document is added here
+- `scripts/generate-api.mts`: writes the API reference, [`docs/guide/api/`](../docs/guide/api/), and its sidebar from the [OpenAPI definition](../docs/guide/daemon-api.openapi.yaml) (`make api-docs`)
 - `plugins/repository-links.ts`: points links to repository files outside the site at GitHub
 - `plugins/github-alerts.ts`: draws GitHub alerts (`> [!NOTE]`) as admonitions
 - `src/`: the top page and the styles
