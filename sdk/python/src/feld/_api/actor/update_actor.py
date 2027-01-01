@@ -115,7 +115,7 @@ def sync_detailed(
     `grants` replaces the Actor's grants entirely. Only an Admin token can give it; a Session token
     request that includes `grants` gets `403`.
     `acceptFrom` replaces the Actor's `acceptFrom` entirely; `null` reverts it to omitted (accepting
-    from all Actors in the same Workspace).
+    from all Actors the Workspace accepts).
     A request with no `name`, no fields in `launchSpec` or `schedule`, and neither `grants` nor
     `acceptFrom` gets `400`.
     Changes to launchSpec and Schedule leave the current Session untouched and take effect from the next
@@ -170,7 +170,7 @@ def sync(
     `grants` replaces the Actor's grants entirely. Only an Admin token can give it; a Session token
     request that includes `grants` gets `403`.
     `acceptFrom` replaces the Actor's `acceptFrom` entirely; `null` reverts it to omitted (accepting
-    from all Actors in the same Workspace).
+    from all Actors the Workspace accepts).
     A request with no `name`, no fields in `launchSpec` or `schedule`, and neither `grants` nor
     `acceptFrom` gets `400`.
     Changes to launchSpec and Schedule leave the current Session untouched and take effect from the next
@@ -222,7 +222,7 @@ async def asyncio_detailed(
     `grants` replaces the Actor's grants entirely. Only an Admin token can give it; a Session token
     request that includes `grants` gets `403`.
     `acceptFrom` replaces the Actor's `acceptFrom` entirely; `null` reverts it to omitted (accepting
-    from all Actors in the same Workspace).
+    from all Actors the Workspace accepts).
     A request with no `name`, no fields in `launchSpec` or `schedule`, and neither `grants` nor
     `acceptFrom` gets `400`.
     Changes to launchSpec and Schedule leave the current Session untouched and take effect from the next
@@ -275,7 +275,7 @@ async def asyncio(
     `grants` replaces the Actor's grants entirely. Only an Admin token can give it; a Session token
     request that includes `grants` gets `403`.
     `acceptFrom` replaces the Actor's `acceptFrom` entirely; `null` reverts it to omitted (accepting
-    from all Actors in the same Workspace).
+    from all Actors the Workspace accepts).
     A request with no `name`, no fields in `launchSpec` or `schedule`, and neither `grants` nor
     `acceptFrom` gets `400`.
     Changes to launchSpec and Schedule leave the current Session untouched and take effect from the next

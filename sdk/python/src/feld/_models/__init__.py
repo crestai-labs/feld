@@ -79,6 +79,7 @@ from .transcript_view import TranscriptView
 from .turn import Turn
 from .update_actor_body import UpdateActorBody
 from .workspace import Workspace
+from .workspace_accept_from import WorkspaceAcceptFrom
 from .workspace_response import WorkspaceResponse
 
 __all__ = (
@@ -161,5 +162,6 @@ __all__ = (
     "Turn",
     "UpdateActorBody",
     "Workspace",
+    "WorkspaceAcceptFrom",
     "WorkspaceResponse",
 )

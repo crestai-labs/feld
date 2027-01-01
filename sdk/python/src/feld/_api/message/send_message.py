@@ -106,8 +106,8 @@ def sync_detailed(
     `toSessionId` is the recipient's current Session at the time of acceptance.
     A `body` that is empty after trimming, and a `label` that does not match the `Key` grammar, get
     `400`.
-    With a `sessionToken`, sending to an Actor in another Workspace, or to an Actor whose `acceptFrom`
-    does not accept that Session's Actor, gets `403`.
+    With a `sessionToken`, sending to an Actor in another Workspace whose `acceptFrom` does not accept
+    that Session's Actor, or to an Actor whose `acceptFrom` does not accept it, gets `403`.
     The `sessionToken` of a closed Session gets `409` as session closed.
 
     Args:
@@ -150,8 +150,8 @@ def sync(
     `toSessionId` is the recipient's current Session at the time of acceptance.
     A `body` that is empty after trimming, and a `label` that does not match the `Key` grammar, get
     `400`.
-    With a `sessionToken`, sending to an Actor in another Workspace, or to an Actor whose `acceptFrom`
-    does not accept that Session's Actor, gets `403`.
+    With a `sessionToken`, sending to an Actor in another Workspace whose `acceptFrom` does not accept
+    that Session's Actor, or to an Actor whose `acceptFrom` does not accept it, gets `403`.
     The `sessionToken` of a closed Session gets `409` as session closed.
 
     Args:
@@ -191,8 +191,8 @@ async def asyncio_detailed(
     `toSessionId` is the recipient's current Session at the time of acceptance.
     A `body` that is empty after trimming, and a `label` that does not match the `Key` grammar, get
     `400`.
-    With a `sessionToken`, sending to an Actor in another Workspace, or to an Actor whose `acceptFrom`
-    does not accept that Session's Actor, gets `403`.
+    With a `sessionToken`, sending to an Actor in another Workspace whose `acceptFrom` does not accept
+    that Session's Actor, or to an Actor whose `acceptFrom` does not accept it, gets `403`.
     The `sessionToken` of a closed Session gets `409` as session closed.
 
     Args:
@@ -233,8 +233,8 @@ async def asyncio(
     `toSessionId` is the recipient's current Session at the time of acceptance.
     A `body` that is empty after trimming, and a `label` that does not match the `Key` grammar, get
     `400`.
-    With a `sessionToken`, sending to an Actor in another Workspace, or to an Actor whose `acceptFrom`
-    does not accept that Session's Actor, gets `403`.
+    With a `sessionToken`, sending to an Actor in another Workspace whose `acceptFrom` does not accept
+    that Session's Actor, or to an Actor whose `acceptFrom` does not accept it, gets `403`.
     The `sessionToken` of a closed Session gets `409` as session closed.
 
     Args:
