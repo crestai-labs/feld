@@ -19,7 +19,8 @@ When the implementation changes, update the relevant documents to match the actu
 - [Web UI views](webui.md): what the Console, Actor card, Timeline, Now, and Metrics lane draw.
 - [CLI reference](cli.md): the arguments, options, behavior, and output of each `feld` command.
 - [daemon API](daemon-api.md): the rules common to the `feld daemon` HTTP API (authentication, errors, name grammar, soft delete, time ranges, cursors, derived values, SSE).
-- [daemon API OpenAPI definition](daemon-api.openapi.yaml): the request and response of each API. The `feld-daemon` tests check it against the routes, and the Web UI types and the Python SDK are generated from it.
+- [daemon API OpenAPI definition](daemon-api.openapi.yaml): the request and response of each API. The `feld-daemon` tests check it against the routes, and the Web UI types, the Python SDK, and the API reference are generated from it.
+- [API reference](api/README.md): a page per endpoint, generated from the OpenAPI definition with `make api-docs`.
 - [Python SDK](python-sdk.md): install the `feld` package and call the daemon API from Python with typed answers.
 - [Compatibility](compatibility.md): how the store, `FELD_HOME`, CLI, API, and Plugin protocol are handled when upgrading during 0.x, and the steps to upgrade.
 - [Data & Privacy](data-and-privacy.md): what Feld does not send outside, what it reads and writes on the user's machine, and how to remove it.

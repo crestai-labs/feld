@@ -78,3 +78,33 @@ html[data-theme="dark"] {
 .home-menu p {
   margin: 0;
 }
+
+/* The method of an operation in the API sidebar. */
+.api-operation > .menu__link::before {
+  flex: none;
+  width: 3.2rem;
+  color: var(--ifm-color-emphasis-700);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.api-get > .menu__link::before {
+  content: "GET";
+}
+
+.api-post > .menu__link::before {
+  content: "POST";
+}
+
+.api-put > .menu__link::before {
+  content: "PUT";
+}
+
+.api-patch > .menu__link::before {
+  content: "PATCH";
+}
+
+.api-delete > .menu__link::before {
+  content: "DELETE";
+}

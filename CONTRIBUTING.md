@@ -7,7 +7,7 @@ Contributions to Feld are welcome. This document covers how to start developing 
 Requirements:
 
 - Rust toolchain: a version that can build edition 2024 (Rust 1.85 or later)
-- Node.js (npm): used to build and test `web/`, and to build `website/`. Vite and vitest require an LTS version of 22.12 or later
+- Node.js (npm): used to build and test `web/`, and to build `website/`. Vite and vitest require an LTS version of 22.12 or later, and `website/` 22.18 or later
 - [uv](https://docs.astral.sh/uv/): used to generate, type-check, and test the Python SDK in `sdk/python/`. It fetches the Python it needs
 - tmux, or [herdr](https://herdr.dev)
 - Claude Code, Codex (optional; used to try Runtime Adapters against the real products)
@@ -53,10 +53,11 @@ make web     # Type-check the Web UI and build web/dist, which the daemon embeds
 make test    # Build web and the workspace, then run the Web UI's vitest and cargo test for the whole workspace
 make site    # Build the documentation site in website/ from docs/; a broken link fails it
 make sdk     # Regenerate the Python SDK from the OpenAPI definition
+make api-docs  # Regenerate the API reference, docs/guide/api/, from the OpenAPI definition
 make check   # Web UI API types and the Python SDK match the OpenAPI definition, web/dist matches the source, the SDK's mypy and pytest, test, cargo fmt --check, cargo clippy
 ```
 
-When you change the OpenAPI definition, regenerate the Python SDK with `make sdk` and include it in the same commit.
+When you change the OpenAPI definition, regenerate the Python SDK with `make sdk` and the API reference with `make api-docs`, and include them in the same commit.
 
 When you change the Web UI source, rebuild `web/dist/` with `make web` and include it in the same commit ([`web/README.md`](web/README.md)). `make check` confirms that the rebuilt `web/dist/` matches the index.
 
@@ -82,7 +83,7 @@ The minimum versions are the defaults of the workflow inputs, and each product c
 | Manual run (`gh workflow run pr.yml --ref <branch>`) | `cargo deny check advisories licenses`, `npm --prefix web audit`, `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `make sdk-check` |
 | Every Monday at 00:00 (UTC) | `cargo deny check advisories`, `npm --prefix web audit` |
 
-`.github/workflows/pages.yml` builds the documentation site with `make site` on every PR. A push to main, or a manual run on main (`gh workflow run pages.yml`), also deploys it to <https://crestai-labs.github.io/feld/>.
+`.github/workflows/pages.yml` checks the documentation site and its API reference with `make site-check` on every PR. A push to main, or a manual run on main (`gh workflow run pages.yml`), also deploys it to <https://crestai-labs.github.io/feld/>.
 
 ## Filing issues
 

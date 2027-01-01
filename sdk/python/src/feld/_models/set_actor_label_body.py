@@ -15,7 +15,7 @@ T = TypeVar("T", bound="SetActorLabelBody")
 class SetActorLabelBody:
     """
     Attributes:
-        until (datetime.datetime | Unset): When the label lapses. Omitted
+        until (datetime.datetime | Unset): When the label lapses. Omitted, it stays until cleared
         reason (str | Unset):
     """
 

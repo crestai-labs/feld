@@ -1,0 +1,434 @@
+[
+  {
+    "type": "doc",
+    "id": "guide/api/README",
+    "label": "API reference"
+  },
+  {
+    "type": "category",
+    "label": "Control API",
+    "collapsed": false,
+    "items": [
+      {
+        "type": "category",
+        "label": "Daemon",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/getDaemonStatus",
+            "label": "getDaemonStatus",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/shutdownDaemon",
+            "label": "shutdownDaemon",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/restartDaemon",
+            "label": "restartDaemon",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/listRuntimes",
+            "label": "listRuntimes",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/listProviders",
+            "label": "listProviders",
+            "className": "api-operation api-get"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Workspace",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/listWorkspaces",
+            "label": "listWorkspaces",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/createWorkspace",
+            "label": "createWorkspace",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/getWorkspace",
+            "label": "getWorkspace",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/deleteWorkspace",
+            "label": "deleteWorkspace",
+            "className": "api-operation api-delete"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/allowWorkspaceFrom",
+            "label": "allowWorkspaceFrom",
+            "className": "api-operation api-put"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/denyWorkspaceFrom",
+            "label": "denyWorkspaceFrom",
+            "className": "api-operation api-delete"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Actor",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/listActors",
+            "label": "listActors",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/createActor",
+            "label": "createActor",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/getActor",
+            "label": "getActor",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/declareActor",
+            "label": "declareActor",
+            "className": "api-operation api-put"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/updateActor",
+            "label": "updateActor",
+            "className": "api-operation api-patch"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/deleteActor",
+            "label": "deleteActor",
+            "className": "api-operation api-delete"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/getActorById",
+            "label": "getActorById",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/startActor",
+            "label": "startActor",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/attachActor",
+            "label": "attachActor",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/restartActor",
+            "label": "restartActor",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/setActorLabel",
+            "label": "setActorLabel",
+            "className": "api-operation api-put"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/clearActorLabel",
+            "label": "clearActorLabel",
+            "className": "api-operation api-delete"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Session",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/listSessions",
+            "label": "listSessions",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/getSession",
+            "label": "getSession",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/stopSession",
+            "label": "stopSession",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/killSession",
+            "label": "killSession",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/observeSession",
+            "label": "observeSession",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/getTranscript",
+            "label": "getTranscript",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/getOutput",
+            "label": "getOutput",
+            "className": "api-operation api-get"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Record",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/listRecords",
+            "label": "listRecords",
+            "className": "api-operation api-get"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Message",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/sendMessage",
+            "label": "sendMessage",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/listMessages",
+            "label": "listMessages",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/getMessage",
+            "label": "getMessage",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/deleteMessage",
+            "label": "deleteMessage",
+            "className": "api-operation api-delete"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Metrics",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/getRuntimeMetrics",
+            "label": "getRuntimeMetrics",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/getSessionMetrics",
+            "label": "getSessionMetrics",
+            "className": "api-operation api-get"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Events",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/streamEvents",
+            "label": "streamEvents",
+            "className": "api-operation api-get"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Pairing",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/getUiAccess",
+            "label": "getUiAccess",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/createPairingCode",
+            "label": "createPairingCode",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/pairBrowser",
+            "label": "pairBrowser",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/unpairBrowser",
+            "label": "unpairBrowser",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/listBrowsers",
+            "label": "listBrowsers",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/revokeBrowser",
+            "label": "revokeBrowser",
+            "className": "api-operation api-delete"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Runtime API",
+    "collapsed": false,
+    "items": [
+      {
+        "type": "category",
+        "label": "Self",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/getSelf",
+            "label": "getSelf",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/getSelfMessages",
+            "label": "getSelfMessages",
+            "className": "api-operation api-get"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/queueSelfMessages",
+            "label": "queueSelfMessages",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/unqueueSelfMessage",
+            "label": "unqueueSelfMessage",
+            "className": "api-operation api-delete"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/readSelfMessages",
+            "label": "readSelfMessages",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/recordRuntimeIdentity",
+            "label": "recordRuntimeIdentity",
+            "className": "api-operation api-post"
+          }
+        ]
+      },
+      {
+        "type": "category",
+        "label": "Telemetry",
+        "items": [
+          {
+            "type": "doc",
+            "id": "guide/api/recordTelemetry",
+            "label": "recordTelemetry",
+            "className": "api-operation api-post"
+          },
+          {
+            "type": "doc",
+            "id": "guide/api/checkTelemetryToken",
+            "label": "checkTelemetryToken",
+            "className": "api-operation api-post"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "category",
+    "label": "Web UI",
+    "items": [
+      {
+        "type": "doc",
+        "id": "guide/api/redirectRoot",
+        "label": "redirectRoot",
+        "className": "api-operation api-get"
+      },
+      {
+        "type": "doc",
+        "id": "guide/api/redirectUi",
+        "label": "redirectUi",
+        "className": "api-operation api-get"
+      },
+      {
+        "type": "doc",
+        "id": "guide/api/getUiIndex",
+        "label": "getUiIndex",
+        "className": "api-operation api-get"
+      },
+      {
+        "type": "doc",
+        "id": "guide/api/getUiAsset",
+        "label": "getUiAsset",
+        "className": "api-operation api-get"
+      }
+    ]
+  },
+  {
+    "type": "doc",
+    "id": "guide/api/schemas",
+    "label": "Schemas"
+  }
+]

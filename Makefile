@@ -1,4 +1,4 @@
-.PHONY: build release web web-dist web-types sdk sdk-check site test check
+.PHONY: build release web web-dist web-types sdk sdk-check api-docs site site-check test check
 # Every crate of the workspace: `feld` and the `feld-plugin-<name>` executables that
 # `feld init` finds beside it.
 build:
@@ -37,10 +37,21 @@ sdk-check: sdk
 	uv --directory sdk/python run --frozen --quiet mypy
 	uv --directory sdk/python run --frozen --quiet pytest -q
 
+# The API reference, docs/guide/api, is generated from the same definition and committed.
+api-docs: website/node_modules/.package-lock.json
+	npm --prefix website run --silent api
+
 # The documentation site, built from docs/ into website/build. A broken link fails the build.
-site: website/node_modules/.package-lock.json
+site: api-docs
 	npm --prefix website run --silent types
 	npm --prefix website run --silent build
+
+# A definition that changes without the API reference fails here, as does a site that does not
+# build.
+site-check: api-docs
+	git diff --exit-code -- docs/guide/api
+	! git ls-files --others --exclude-standard -- docs/guide/api | grep .
+	$(MAKE) site
 
 website/node_modules/.package-lock.json: website/package-lock.json
 	npm --prefix website ci --silent

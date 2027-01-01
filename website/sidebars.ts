@@ -1,4 +1,7 @@
 import type { SidebarsConfig } from "@docusaurus/plugin-content-docs";
+import apiReference from "../docs/guide/api/sidebar.json";
+
+type SidebarItemConfig = Extract<SidebarsConfig[string], unknown[]>[number];
 
 // One sidebar per menu of the navbar.
 const sidebars: SidebarsConfig = {
@@ -28,7 +31,7 @@ const sidebars: SidebarsConfig = {
   guides: ["guide/actors", "guide/messages", "guide/schedules", "guide/webui", "guide/python-sdk"],
   operations: ["guide/daemon", "guide/compatibility", "guide/data-and-privacy"],
   cli: ["guide/cli"],
-  api: ["guide/daemon-api"],
+  api: ["guide/daemon-api", ...(apiReference as SidebarItemConfig[])],
 };
 
 export default sidebars;

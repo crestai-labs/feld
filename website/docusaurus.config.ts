@@ -9,7 +9,9 @@ import repositoryLinks from "./plugins/repository-links.ts";
 const repository = "https://github.com/crestai-labs/feld";
 
 // The file of a page in the repository: its translation where there is one, else its original.
+// The API reference is generated from the definition.
 const sourceOf = (locale: string, docPath: string) => {
+  if (docPath.startsWith("guide/api/")) return "docs/guide/daemon-api.openapi.yaml";
   const translation = path.join(__dirname, "i18n", locale, "docusaurus-plugin-content-docs/current", docPath);
   return existsSync(translation)
     ? path.relative(path.resolve(__dirname, ".."), realpathSync(translation))
@@ -71,7 +73,7 @@ const config: Config = {
         docs: {
           path: "../docs",
           routeBasePath: "/",
-          include: ["guide/*.md", "spec/concepts/**/*.md", "spec/design/**/*.md"],
+          include: ["guide/*.md", "guide/api/*.md", "spec/concepts/**/*.md", "spec/design/**/*.md"],
           // The index of the directory on GitHub, and the translations GitHub shows.
           exclude: ["guide/README.md", "guide/*.ja.md", "guide/*.zh-CN.md"],
           sidebarPath: "./sidebars.ts",

@@ -725,7 +725,7 @@ paths:
               type: object
               additionalProperties: false
               properties:
-                until: { type: string, format: date-time, description: When the label lapses. Omitted, it stays until cleared }
+                until: { type: string, format: date-time, description: "When the label lapses. Omitted, it stays until cleared" }
                 reason: { type: string }
       responses:
         "200":

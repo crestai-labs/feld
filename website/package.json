@@ -2,13 +2,14 @@
   "name": "feld-website",
   "private": true,
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.18"
   },
   "scripts": {
     "start": "docusaurus start",
     "build": "docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
+    "api": "node scripts/generate-api.mts",
     "types": "tsc",
     "docusaurus": "docusaurus"
   },
@@ -26,7 +27,8 @@
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
     "@types/mdast": "4.0.4",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "yaml": "2.9.1"
   },
   "overrides": {
     "css-what": "8.1.0",
