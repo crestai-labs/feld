@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.4.0
+
+### Highlights
+
+- An Actor can send a Message to an Actor of another Workspace once the recipient's Workspace accepts it. The Admin names the accepted senders with `feld workspace allow-from <workspace/actor>`, and nothing changes until then.
+- `serde_json`, `vite` and other dependencies move to versions without the reported vulnerabilities.
+
+### Added
+
+- **daemon, cli**: a Workspace has an `acceptFrom`, the Actors of other Workspaces whose Messages its Actors receive. The Admin adds and removes entries with `feld --workspace <ws> workspace allow-from <workspace/actor>` / `deny-from` (`PUT` / `DELETE /v1/workspaces/{workspace}/accept-from/{fromWorkspace}/{actorPattern}`). `*` in either part matches any run of characters, including Workspaces and Actors created later. It is empty by default (#55)
+- **daemon, cli**: a Session sends a Message to an Actor of another Workspace when that Workspace's `acceptFrom` and the recipient Actor's `acceptFrom` both accept its Actor. An Actor's `--accept-from` takes `workspace/actor` for an Actor of another Workspace (#55)
+- **sdk**: `workspaces.allow_from` / `deny_from` (#55)
+
+### Changed
+
+- **cli, daemon, webui**: a sender or recipient of another Workspace is shown by its qualified name `workspace/actor` in the mailbox line, `feld message get` / `list`, `feld self message recv` and browser notifications. `feld message list --from` takes the same form (#55)
+- **cli**: `feld workspace get` shows the Workspace's `accept_from` (#55)
+
+### Fixed
+
+- **daemon, cli**: `serde_json` 1.0.158 fixes RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659, and `serde` 1.0.230 replaces a yanked version (#56)
+- **webui**: `vite` 8.3.8 and patched `ws`, `js-yaml` and `minimatch` fix six reported vulnerabilities in the npm dependencies (#56)
+
 ## 0.3.1
 
 ### Highlights
