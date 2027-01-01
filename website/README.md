@@ -18,12 +18,19 @@ make site                    # type-check and build into website/build; a broken
 
 Images come from `docs/assets/`. A `.md` file is read as CommonMark, the way GitHub renders it.
 
-## Adding a language
+## Translations
 
-English is the default. To add a language, add it to `i18n.locales` in `docusaurus.config.ts`, and place each translated page at the path of its original under `docs/`:
+English is the default, and a page without a translation shows the English. A translated page is at the path of its original under `docs/`:
 
 ```text
 website/i18n/<locale>/docusaurus-plugin-content-docs/current/guide/quickstart.md
 ```
 
-A translation keeps the relative links of its original and the anchors of its headings (`## インストール {#install}`). A page without a translation shows the English. `npm --prefix website run docusaurus write-translations -- --locale <locale>` writes the files for the strings of the menus and the theme.
+- It keeps the relative links of its original and the anchors of its headings (`## インストール {#install}`)
+- A translation that GitHub also shows stays in `docs/`, such as `docs/guide/quickstart.ja.md`, and its path in `i18n/` is a symbolic link to it
+- The strings of the top page are in `website/i18n/<locale>/code.json`
+- A change to an original updates its translations in the same PR
+
+Japanese covers Quickstart, Guides, Operations, and `docs/spec/concepts/`. The dev server serves one language: `npm --prefix website start -- --locale ja`.
+
+To add a language, add it to `i18n.locales` in `docusaurus.config.ts`. `npm --prefix website run docusaurus write-translations -- --locale <locale>` writes the files for the strings of the menus and the theme.
