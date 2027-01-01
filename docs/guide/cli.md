@@ -594,19 +594,28 @@ Workspace
 
 ### feld workspace allow-from
 
-Accept Messages to the Actors of the Workspace given by `--workspace` from Actors of another Workspace ([acceptFrom](../spec/concepts/glossary.md#workspace)). Only Admin can run it.
+Accept Messages to the Actors of the Workspace given by `--workspace` from Actors of other Workspaces ([acceptFrom](../spec/concepts/glossary.md#workspace)). Only Admin can run it.
 
 ```text
-feld workspace allow-from <FROM_WORKSPACE> [ACTOR_PATTERN]
+feld workspace allow-from <WORKSPACE/ACTOR>
 ```
 
 **Arguments**
 
-- `<FROM_WORKSPACE>`: The key of the Workspace the senders belong to
-- `[ACTOR_PATTERN]`: An Actor name, or a glob in which `*` matches any run of characters. Defaults to `*`
+- `<WORKSPACE/ACTOR>`: The Actors to accept. Both parts are required, and `*` in either part matches any run of characters, including Workspaces and Actors created later
+
+| Argument | Accepts |
+|---|---|
+| `default/leader` | `leader` of `default` |
+| `default/*` | Every Actor of `default` |
+| `*/leader` | The Actor named `leader` of any Workspace |
+| `*-team/*-leader` | Actors whose name ends in `-leader`, of Workspaces whose key ends in `-team` |
+| `*/*` | Every Actor of every Workspace |
+
+Quote a pattern with `*` so that the shell passes it as is.
 
 ```console
-$ feld --workspace research workspace allow-from harness '*-leader'
+$ feld --workspace research workspace allow-from 'harness/*-leader'
 Workspace accepts Messages from harness/*-leader.
   key:         research
   accept_from: harness/*-leader
@@ -614,10 +623,17 @@ Workspace accepts Messages from harness/*-leader.
 
 ### feld workspace deny-from
 
-Remove an entry that `allow-from` added. It takes the same arguments as `allow-from`.
+Remove an entry that `allow-from` added, written the same way. Actors that another entry matches are still accepted. Only Admin can run it.
 
 ```text
-feld workspace deny-from <FROM_WORKSPACE> [ACTOR_PATTERN]
+feld workspace deny-from <WORKSPACE/ACTOR>
+```
+
+```console
+$ feld --workspace research workspace deny-from 'harness/*-leader'
+Workspace acceptFrom no longer has harness/*-leader.
+  key:         research
+  accept_from: -
 ```
 
 ## actor
@@ -1086,7 +1102,7 @@ actors:
 - An Actor takes `name`, `kind` (`agent` or `job`), the launchSpec fields (`runtime`, `runtimeSettings`, `trustWorkdir`, `command`, `workdir`, `env`, `envFile`, `provider`, `node`, `providerOptions`), `schedule` (`cron`, `timezone`, `enabled`), `grants`, and `acceptFrom`. `defaults` takes the launchSpec fields. Unknown fields are refused
 - An Actor's own field overrides the default, and `env` merges per variable. The defaults `runtime`, `runtimeSettings`, and `trustWorkdir` apply only to an Actor that runs a Runtime, and `command` only to one that runs a command
 - `workdir` defaults to the file's directory. A relative `workdir` or `envFile` resolves from the file's directory, and `~/` from `HOME`. The workdir is checked as in `feld actor create`. `provider` defaults to the only installed Execution Provider, `node` to `local`, and the Provider fills the `providerOptions` the file leaves out
-- The file declares each Actor's launchSpec and, for a Job, its Schedule: without `schedule` a Job has no Schedule. `grants`, `acceptFrom`, and a Schedule's `timezone` and `enabled` are kept as they are when left out, and take their defaults on a new Actor: no grants, every Actor of the Workspace accepted, the daemon's timezone, and an enabled Schedule. To state them, write them: `grants: []` removes every grant, `acceptFrom: null` accepts every Actor again, and `enabled: true` resumes a Schedule paused by hand
+- The file declares each Actor's launchSpec and, for a Job, its Schedule: without `schedule` a Job has no Schedule. `grants`, `acceptFrom`, and a Schedule's `timezone` and `enabled` are kept as they are when left out, and take their defaults on a new Actor: no grants, every Actor in the Workspace and every Actor the Workspace accepts, the daemon's timezone, and an enabled Schedule. To state them, write them: `grants: []` removes every grant, `acceptFrom: null` accepts every Actor again, and `enabled: true` resumes a Schedule paused by hand
 - `${VAR}` in a string expands from the environment of the CLI, `$$` writes `$`, and any other `$` stays as written. The expanded value is stored in the launchSpec, so secrets go in the `envFile`. `env` values may be numbers or booleans and read as text
 
 ## session

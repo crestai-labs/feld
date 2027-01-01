@@ -87,14 +87,17 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Error | WorkspaceResponse]:
-    """Stops accepting Messages from Actors of another Workspace
+    """Removes an entry of the Workspace's acceptFrom
 
-     Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is.
+     Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is. Actors that
+    another entry matches are still accepted.
 
     Args:
         workspace (str):
-        from_workspace (str):
-        actor_pattern (str): An Actor `name`, or a glob in which `*` matches any run of characters
+        from_workspace (str): A Workspace key or an Actor `name` in which `*` matches any run of
+            characters. It also covers Workspaces and Actors created later
+        actor_pattern (str): A Workspace key or an Actor `name` in which `*` matches any run of
+            characters. It also covers Workspaces and Actors created later
 
     Raises:
         errors.UnexpectedStatus: If the daemon answers with an undocumented status and Client.raise_on_unexpected_status is True.
@@ -124,14 +127,17 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> WorkspaceResponse:
-    """Stops accepting Messages from Actors of another Workspace
+    """Removes an entry of the Workspace's acceptFrom
 
-     Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is.
+     Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is. Actors that
+    another entry matches are still accepted.
 
     Args:
         workspace (str):
-        from_workspace (str):
-        actor_pattern (str): An Actor `name`, or a glob in which `*` matches any run of characters
+        from_workspace (str): A Workspace key or an Actor `name` in which `*` matches any run of
+            characters. It also covers Workspaces and Actors created later
+        actor_pattern (str): A Workspace key or an Actor `name` in which `*` matches any run of
+            characters. It also covers Workspaces and Actors created later
 
     Raises:
         FeldRejected: If the daemon answers with an error status.
@@ -158,14 +164,17 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[Error | WorkspaceResponse]:
-    """Stops accepting Messages from Actors of another Workspace
+    """Removes an entry of the Workspace's acceptFrom
 
-     Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is.
+     Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is. Actors that
+    another entry matches are still accepted.
 
     Args:
         workspace (str):
-        from_workspace (str):
-        actor_pattern (str): An Actor `name`, or a glob in which `*` matches any run of characters
+        from_workspace (str): A Workspace key or an Actor `name` in which `*` matches any run of
+            characters. It also covers Workspaces and Actors created later
+        actor_pattern (str): A Workspace key or an Actor `name` in which `*` matches any run of
+            characters. It also covers Workspaces and Actors created later
 
     Raises:
         errors.UnexpectedStatus: If the daemon answers with an undocumented status and Client.raise_on_unexpected_status is True.
@@ -193,14 +202,17 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> WorkspaceResponse:
-    """Stops accepting Messages from Actors of another Workspace
+    """Removes an entry of the Workspace's acceptFrom
 
-     Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is.
+     Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is. Actors that
+    another entry matches are still accepted.
 
     Args:
         workspace (str):
-        from_workspace (str):
-        actor_pattern (str): An Actor `name`, or a glob in which `*` matches any run of characters
+        from_workspace (str): A Workspace key or an Actor `name` in which `*` matches any run of
+            characters. It also covers Workspaces and Actors created later
+        actor_pattern (str): A Workspace key or an Actor `name` in which `*` matches any run of
+            characters. It also covers Workspaces and Actors created later
 
     Raises:
         FeldRejected: If the daemon answers with an error status.

@@ -36,7 +36,7 @@ The client has one attribute per resource, and each operation is a method of it:
 
 | Attribute | Methods |
 |---|---|
-| `workspaces` | `list`, `get`, `create`, `delete` |
+| `workspaces` | `list`, `get`, `create`, `delete`, `allow_from`, `deny_from` |
 | `actors` | `list`, `get`, `get_by_id`, `create`, `declare`, `update`, `delete`, `start`, `attach`, `restart`, `set_label`, `clear_label` |
 | `sessions` | `list`, `get`, `stop`, `kill`, `observe`, `output`, `transcript` |
 | `messages` | `list`, `send`, `get`, `delete` |

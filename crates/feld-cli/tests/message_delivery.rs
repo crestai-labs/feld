@@ -2742,8 +2742,7 @@ fn a_session_sends_to_another_workspace_that_accepts_it() {
         "other",
         "workspace",
         "allow-from",
-        "default",
-        "*-lead",
+        "default/*-lead",
         "--json",
     ];
     refused(&lead, &allow, "requires the local token or a browser token");
@@ -2773,12 +2772,26 @@ fn a_session_sends_to_another_workspace_that_accepts_it() {
             "other",
             "workspace",
             "allow-from",
-            "other",
+            "other/*",
             "--json",
         ])
         .output()
         .unwrap();
     assert_eq!(own.status.code(), Some(1));
+    // Both parts of `workspace/actor` are required; what is refused changes nothing.
+    for from in [&[][..], &["default"], &["*"], &["default/"], &["a/b/c"]] {
+        let output = fixture
+            .command()
+            .args(["--workspace", "other", "workspace", "allow-from"])
+            .args(from)
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(2), "{from:?}");
+    }
+    assert_eq!(
+        fixture.json(&["workspace", "get", "other", "--json"])["workspace"]["acceptFrom"],
+        json!([{"workspace": "default", "actor": "*-lead"}])
+    );
 
     let sent = fixture.session_json(&lead, &send("other-lead"));
     assert_eq!(sent["message"]["from"]["type"], "actor");
@@ -2848,8 +2861,7 @@ fn a_session_sends_to_another_workspace_that_accepts_it() {
         "other",
         "workspace",
         "deny-from",
-        "default",
-        "*-lead",
+        "default/*-lead",
         "--json",
     ]);
     assert_eq!(denied["workspace"]["acceptFrom"], json!([]));
@@ -2858,4 +2870,27 @@ fn a_session_sends_to_another_workspace_that_accepts_it() {
         &send("other-lead"),
         "Workspace 'other' does not accept Messages from Actor 'default/team-lead'",
     );
+
+    // A name accepts that Actor alone, and a `*` in either part any run of characters.
+    for (from, lead_accepted, dev_accepted) in [
+        ("default/team-lead", true, false),
+        ("default/*", true, true),
+        ("*/dev", false, true),
+        ("def*t/*-lead", true, false),
+        ("*-team/*", false, false),
+        ("*/*", true, true),
+    ] {
+        let change = |command: &str| {
+            fixture.json(&["--workspace", "other", "workspace", command, from, "--json"])
+        };
+        change("allow-from");
+        for (token, accepted) in [(&lead, lead_accepted), (&dev, dev_accepted)] {
+            if accepted {
+                fixture.session_json(token, &send("other-lead"));
+            } else {
+                refused(token, &send("other-lead"), "403");
+            }
+        }
+        assert_eq!(change("deny-from")["workspace"]["acceptFrom"], json!([]));
+    }
 }

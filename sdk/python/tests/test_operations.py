@@ -25,6 +25,8 @@ from feld.models import (
     ScheduleSpec,
     Session,
     SessionEndKind,
+    Workspace,
+    WorkspaceAcceptFrom,
 )
 from feld.testing import FakeDaemon
 
@@ -338,3 +340,23 @@ def test_actors_set_label_sends_the_body_and_answers_the_actor(
     )
     assert answer == dev
     assert fake.json() == {"reason": "blocked on #12"}
+
+
+def test_workspaces_allow_and_deny_from_patterns() -> None:
+    def workspace(accept_from: list[WorkspaceAcceptFrom]) -> Workspace:
+        return Workspace(
+            id="workspace_1",
+            key="feld-dev",
+            actor_count=1,
+            accept_from=accept_from,
+            created_at=AT,
+            deleted_at=None,
+        )
+
+    path = "/v1/workspaces/feld-dev/accept-from/*-team/*"
+    accepting = workspace([WorkspaceAcceptFrom(workspace="*-team", actor="*")])
+    fake = FakeDaemon().on("PUT", path, {"workspace": accepting})
+    fake.on("DELETE", path, {"workspace": workspace([])})
+    workspaces = fake.client().workspaces
+    assert workspaces.allow_from("feld-dev", "*-team", "*") == accepting
+    assert workspaces.deny_from("feld-dev", "*-team", "*").accept_from == []

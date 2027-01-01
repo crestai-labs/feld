@@ -174,24 +174,24 @@ export interface paths {
             path: {
                 /** @description The key of the Workspace */
                 workspace: components["parameters"]["Workspace"];
-                /** @description The key of another Workspace */
-                fromWorkspace: components["schemas"]["Key"];
-                /** @description The Actors of `fromWorkspace`, as a name or a glob */
-                actorPattern: components["schemas"]["ActorPattern"];
+                /** @description The other Workspaces, as a key or a pattern */
+                fromWorkspace: components["schemas"]["KeyPattern"];
+                /** @description The Actors of those Workspaces, as a name or a pattern */
+                actorPattern: components["schemas"]["KeyPattern"];
             };
             cookie?: never;
         };
         get?: never;
         /**
-         * Accepts Messages from Actors of another Workspace
+         * Accepts Messages from Actors of other Workspaces
          * @description Adds the entry to the Workspace's `acceptFrom`; an entry already present is kept as is.
          *     A `fromWorkspace` equal to the Workspace, and a parameter that does not match its grammar, get `400`.
          */
         put: operations["allowWorkspaceFrom"];
         post?: never;
         /**
-         * Stops accepting Messages from Actors of another Workspace
-         * @description Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is.
+         * Removes an entry of the Workspace's acceptFrom
+         * @description Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is. Actors that another entry matches are still accepted.
          */
         delete: operations["denyWorkspaceFrom"];
         options?: never;
@@ -1190,14 +1190,14 @@ export interface components {
             deletedAt: string | null;
         };
         WorkspaceAcceptFrom: {
-            workspace: components["schemas"]["Key"];
-            actor: components["schemas"]["ActorPattern"];
+            workspace: components["schemas"]["KeyPattern"];
+            actor: components["schemas"]["KeyPattern"];
         };
         /**
-         * @description An Actor `name`, or a glob in which `*` matches any run of characters
+         * @description A Workspace key or an Actor `name` in which `*` matches any run of characters. It also covers Workspaces and Actors created later
          * @example *-leader
          */
-        ActorPattern: string;
+        KeyPattern: string;
         WorkspaceResponse: {
             workspace: components["schemas"]["Workspace"];
         };
@@ -2349,10 +2349,10 @@ export interface operations {
             path: {
                 /** @description The key of the Workspace */
                 workspace: components["parameters"]["Workspace"];
-                /** @description The key of another Workspace */
-                fromWorkspace: components["schemas"]["Key"];
-                /** @description The Actors of `fromWorkspace`, as a name or a glob */
-                actorPattern: components["schemas"]["ActorPattern"];
+                /** @description The other Workspaces, as a key or a pattern */
+                fromWorkspace: components["schemas"]["KeyPattern"];
+                /** @description The Actors of those Workspaces, as a name or a pattern */
+                actorPattern: components["schemas"]["KeyPattern"];
             };
             cookie?: never;
         };
@@ -2381,10 +2381,10 @@ export interface operations {
             path: {
                 /** @description The key of the Workspace */
                 workspace: components["parameters"]["Workspace"];
-                /** @description The key of another Workspace */
-                fromWorkspace: components["schemas"]["Key"];
-                /** @description The Actors of `fromWorkspace`, as a name or a glob */
-                actorPattern: components["schemas"]["ActorPattern"];
+                /** @description The other Workspaces, as a key or a pattern */
+                fromWorkspace: components["schemas"]["KeyPattern"];
+                /** @description The Actors of those Workspaces, as a name or a pattern */
+                actorPattern: components["schemas"]["KeyPattern"];
             };
             cookie?: never;
         };

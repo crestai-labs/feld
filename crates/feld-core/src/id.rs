@@ -20,8 +20,9 @@ pub fn valid_key(key: &str) -> bool {
         })
 }
 
-/// The grammar of Actor patterns: an Actor name in which `*` stands for any run of characters.
-pub fn valid_actor_pattern(pattern: &str) -> bool {
+/// The grammar of patterns of Workspace keys and Actor names: a key in which `*` stands for any
+/// run of characters.
+pub fn valid_key_pattern(pattern: &str) -> bool {
     !pattern.is_empty()
         && pattern.bytes().enumerate().all(|(index, byte)| match byte {
             b'a'..=b'z' | b'0'..=b'9' | b'*' => true,
@@ -43,12 +44,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn actor_patterns_are_names_with_globs() {
+    fn key_patterns_are_keys_with_globs() {
         for pattern in ["*", "*-leader", "dev-*", "lead"] {
-            assert!(valid_actor_pattern(pattern), "{pattern}");
+            assert!(valid_key_pattern(pattern), "{pattern}");
         }
         for pattern in ["", "-x", "a/b", "a?b", "[a]", "Lead"] {
-            assert!(!valid_actor_pattern(pattern), "{pattern}");
+            assert!(!valid_key_pattern(pattern), "{pattern}");
         }
     }
 

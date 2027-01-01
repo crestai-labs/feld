@@ -88,10 +88,7 @@ pub async fn run(ctx: &Context, command: WorkspaceCommand) -> CliResult<ExitCode
         WorkspaceCommand::AllowFrom(args) => {
             let response = accept_from(&daemon, Method::PUT, &ctx.workspace, &args).await?;
             ctx.print(&response, |response| {
-                println!(
-                    "Workspace accepts Messages from {}/{}.",
-                    args.from_workspace, args.actor
-                );
+                println!("Workspace accepts Messages from {}.", args.from);
                 println!("  key:         {}", response.workspace.key);
                 print_accept_from(&response.workspace);
             })?;
@@ -99,10 +96,7 @@ pub async fn run(ctx: &Context, command: WorkspaceCommand) -> CliResult<ExitCode
         WorkspaceCommand::DenyFrom(args) => {
             let response = accept_from(&daemon, Method::DELETE, &ctx.workspace, &args).await?;
             ctx.print(&response, |response| {
-                println!(
-                    "Workspace no longer accepts Messages from {}/{}.",
-                    args.from_workspace, args.actor
-                );
+                println!("Workspace acceptFrom no longer has {}.", args.from);
                 println!("  key:         {}", response.workspace.key);
                 print_accept_from(&response.workspace);
             })?;
@@ -120,8 +114,8 @@ async fn accept_from(
     let path = format!(
         "/v1/workspaces/{}/accept-from/{}/{}",
         percent_encode(workspace),
-        percent_encode(&args.from_workspace),
-        percent_encode(&args.actor)
+        percent_encode(&args.from.workspace),
+        percent_encode(&args.from.actor)
     );
     daemon.send(daemon.call(method, &path)).await
 }
@@ -131,7 +125,7 @@ fn print_accept_from(workspace: &Workspace) {
     let accepted: Vec<String> = workspace
         .accept_from
         .iter()
-        .map(|from| format!("{}/{}", from.workspace, from.actor))
+        .map(ToString::to_string)
         .collect();
     println!(
         "  accept_from: {}",

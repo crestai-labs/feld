@@ -122,7 +122,7 @@ pub enum MessageWriteError {
     #[error("Session token is no longer valid")]
     InvalidToken,
     #[error(
-        "Workspace '{workspace}' does not accept Messages from Actor '{from}'; the Admin allows them with `feld --workspace {workspace} workspace allow-from`"
+        "Workspace '{workspace}' does not accept Messages from Actor '{from}'; the Admin allows them with `feld --workspace {workspace} workspace allow-from {from}`"
     )]
     OtherWorkspace { workspace: String, from: String },
     #[error("Actor '{actor}' does not accept Messages from Actor '{from}'")]

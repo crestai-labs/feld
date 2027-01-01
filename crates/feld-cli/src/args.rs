@@ -4,9 +4,10 @@ use std::path::PathBuf;
 
 use clap::{Args, Parser, Subcommand};
 use feld_core::home::{FELD_HOME_ENV, FELD_WORKSPACE_ENV};
-use feld_core::id::{valid_actor_pattern, valid_key, valid_sender};
+use feld_core::id::{valid_key, valid_key_pattern, valid_sender};
 use feld_core::model::{ActorKind, Grant, RecordKind};
 use feld_daemon::api::allowed_host_name;
+use feld_daemon::store::AcceptFrom;
 
 pub const EXIT_CODE_HELP: &str = "Exit codes:
   0  succeeded, or stopped once the reader of stdout closed (`| head`)
@@ -719,30 +720,28 @@ pub enum WorkspaceCommand {
         #[arg(value_name = "KEY")]
         key: String,
     },
-    /// Accept Messages to the Workspace (`--workspace`) from Actors of another Workspace.
+    /// Accept Messages to the Workspace (`--workspace`) from Actors of other Workspaces.
     ///
     /// A Session token of a matching Actor then sends to the Actors of the Workspace that
     /// accept it.
     #[command(after_help = help_footer(
-        "Examples:\n  feld --workspace team-a workspace allow-from team-b team-b-lead\n  feld --workspace team-a workspace allow-from team-b '*-lead'"
+        "Examples:\n  feld --workspace team-a workspace allow-from team-b/lead\n  feld --workspace team-a workspace allow-from '*-team/*-lead'"
     ))]
     AllowFrom(AcceptFromArgs),
-    /// Stop accepting Messages to the Workspace (`--workspace`) from Actors of another
-    /// Workspace, as `allow-from` gave them.
+    /// Remove an entry that `allow-from` added to the Workspace (`--workspace`).
+    ///
+    /// Actors that another entry matches are still accepted.
     #[command(after_help = help_footer(
-        "Examples:\n  feld --workspace team-a workspace deny-from team-b team-b-lead"
+        "Examples:\n  feld --workspace team-a workspace deny-from team-b/lead"
     ))]
     DenyFrom(AcceptFromArgs),
 }
 
 #[derive(Debug, Args)]
 pub struct AcceptFromArgs {
-    /// Key of the Workspace the Actors belong to
-    #[arg(value_name = "FROM_WORKSPACE", value_parser = parse_workspace_key)]
-    pub from_workspace: String,
-    /// Actor name, or a glob in which `*` matches any run of characters
-    #[arg(value_name = "ACTOR_PATTERN", default_value = "*", value_parser = parse_actor_pattern)]
-    pub actor: String,
+    /// The Actors, as `workspace/actor`; `*` in either part matches any run of characters
+    #[arg(value_name = "WORKSPACE/ACTOR", value_parser = parse_accept_from)]
+    pub from: AcceptFrom,
 }
 
 /// Show how the Actors a declaration file declares differ from the Actors of its Workspace,
@@ -1400,12 +1399,17 @@ pub fn parse_actor_name(value: &str) -> std::result::Result<String, String> {
         .ok_or_else(|| "Actor names must match ^[a-z0-9][a-z0-9-]*$".to_owned())
 }
 
-/// An Actor name, or a glob of names in which `*` matches any run of characters.
-pub fn parse_actor_pattern(value: &str) -> std::result::Result<String, String> {
-    valid_actor_pattern(value)
-        .then(|| value.to_owned())
+/// The Actors of other Workspaces a Workspace accepts: `workspace/actor`, each part a pattern.
+pub fn parse_accept_from(value: &str) -> std::result::Result<AcceptFrom, String> {
+    value
+        .split_once('/')
+        .filter(|(workspace, actor)| valid_key_pattern(workspace) && valid_key_pattern(actor))
+        .map(|(workspace, actor)| AcceptFrom {
+            workspace: workspace.to_owned(),
+            actor: actor.to_owned(),
+        })
         .ok_or_else(|| {
-            "Actor patterns are Actor names, ^[a-z0-9][a-z0-9-]*$, in which `*` stands for any run of characters".to_owned()
+            "must be `workspace/actor`, each part ^[a-z0-9][a-z0-9-]*$ in which `*` stands for any run of characters".to_owned()
         })
 }
 

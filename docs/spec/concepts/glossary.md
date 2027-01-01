@@ -160,7 +160,7 @@ What Feld holds persistently.
 
 A namespace for Actor names. Every Actor belongs to exactly one Workspace, and `name` is unique within the Workspace. A Workspace key follows the same grammar as an Actor's `name`. An Actor in another Workspace is referred to by the qualified name `workspace/actor`. A new Actor is created in the default Workspace unless otherwise specified.
 
-A Workspace has an `acceptFrom`: the Actors of other Workspaces whose Messages its Actors receive, each a pair of a Workspace key and an Actor pattern (an Actor `name`, or a glob in which `*` stands for any run of characters). Empty by default, so only Actors in the same Workspace send to its Actors. Only [Admin](#admin) adds and removes entries.
+A Workspace has an `acceptFrom`: the Actors of other Workspaces whose Messages its Actors receive, each written as `workspace/actor`, a pattern for the Workspace key and one for the Actor `name`, in which `*` stands for any run of characters (`default/leader`, `*-team/*-leader`, `*/*`). A pattern is matched at each send, so it also covers Workspaces and Actors created later. Empty by default, so only Actors in the same Workspace send to its Actors. Only [Admin](#admin) adds and removes entries.
 
 The default Workspace always exists. `delete` of a Workspace is accepted only for a non-default Workspace that has no live Actors. A deleted Workspace's key leaves the uniqueness constraint, and `create` with the same key makes a different Workspace. A deleted Workspace and its history remain.
 

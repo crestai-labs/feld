@@ -13,8 +13,10 @@ T = TypeVar("T", bound="WorkspaceAcceptFrom")
 class WorkspaceAcceptFrom:
     """
     Attributes:
-        workspace (str):
-        actor (str): An Actor `name`, or a glob in which `*` matches any run of characters
+        workspace (str): A Workspace key or an Actor `name` in which `*` matches any run of characters. It also covers
+            Workspaces and Actors created later
+        actor (str): A Workspace key or an Actor `name` in which `*` matches any run of characters. It also covers
+            Workspaces and Actors created later
     """
 
     workspace: str

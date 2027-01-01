@@ -310,17 +310,17 @@ paths:
       - name: fromWorkspace
         in: path
         required: true
-        description: The key of another Workspace
-        schema: { $ref: "#/components/schemas/Key" }
+        description: The other Workspaces, as a key or a pattern
+        schema: { $ref: "#/components/schemas/KeyPattern" }
       - name: actorPattern
         in: path
         required: true
-        description: The Actors of `fromWorkspace`, as a name or a glob
-        schema: { $ref: "#/components/schemas/ActorPattern" }
+        description: The Actors of those Workspaces, as a name or a pattern
+        schema: { $ref: "#/components/schemas/KeyPattern" }
     put:
       tags: [Workspace]
       operationId: allowWorkspaceFrom
-      summary: Accepts Messages from Actors of another Workspace
+      summary: Accepts Messages from Actors of other Workspaces
       description: |
         Adds the entry to the Workspace's `acceptFrom`; an entry already present is kept as is.
         A `fromWorkspace` equal to the Workspace, and a parameter that does not match its grammar, get `400`.
@@ -342,8 +342,8 @@ paths:
     delete:
       tags: [Workspace]
       operationId: denyWorkspaceFrom
-      summary: Stops accepting Messages from Actors of another Workspace
-      description: Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is.
+      summary: Removes an entry of the Workspace's acceptFrom
+      description: Removes the entry from the Workspace's `acceptFrom`; an absent entry leaves it as is. Actors that another entry matches are still accepted.
       security:
         - localToken: []
         - browserToken: []
@@ -1929,12 +1929,12 @@ components:
       type: object
       required: [workspace, actor]
       properties:
-        workspace: { $ref: "#/components/schemas/Key" }
-        actor: { $ref: "#/components/schemas/ActorPattern" }
+        workspace: { $ref: "#/components/schemas/KeyPattern" }
+        actor: { $ref: "#/components/schemas/KeyPattern" }
 
-    ActorPattern:
+    KeyPattern:
       type: string
-      description: An Actor `name`, or a glob in which `*` matches any run of characters
+      description: A Workspace key or an Actor `name` in which `*` matches any run of characters. It also covers Workspaces and Actors created later
       pattern: "^[a-z0-9*][a-z0-9*-]*$"
       examples: ["*-leader"]
 

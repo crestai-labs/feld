@@ -1,3 +1,5 @@
+use std::fmt;
+
 use anyhow::{Context, Result};
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
@@ -24,12 +26,18 @@ pub struct Workspace {
     pub deleted_at: Option<String>,
 }
 
-/// Actors of another Workspace: those of `workspace` whose name matches `actor`, a name or a
-/// glob in which `*` matches any run of characters.
+/// Actors of other Workspaces: those whose Workspace key matches `workspace` and whose name
+/// matches `actor`, each a pattern in which `*` matches any run of characters.
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 pub struct AcceptFrom {
     pub workspace: String,
     pub actor: String,
+}
+
+impl fmt::Display for AcceptFrom {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(formatter, "{}/{}", self.workspace, self.actor)
+    }
 }
 
 #[derive(Debug)]
@@ -210,8 +218,8 @@ fn accept_from(connection: &Connection, workspace_id: &str) -> Result<Vec<Accept
 }
 
 /// Whether the live Workspace `workspace` accepts Messages from the Actor `name` of the
-/// Workspace `from_workspace`. Actor names hold no character a glob reads besides `*`, so
-/// SQLite's GLOB matches the patterns.
+/// Workspace `from_workspace`. The patterns hold no character a glob reads besides `*`, so SQLite's
+/// GLOB matches them.
 pub(super) fn workspace_accepts(
     connection: &Connection,
     workspace: &str,
@@ -223,7 +231,7 @@ pub(super) fn workspace_accepts(
             "SELECT EXISTS (SELECT 1 FROM workspace_accept_from f
                             JOIN workspaces w ON w.id = f.workspace_id
                             WHERE w.key = ?1 AND w.deleted_at IS NULL
-                              AND f.from_workspace = ?2 AND ?3 GLOB f.actor)",
+                              AND ?2 GLOB f.from_workspace AND ?3 GLOB f.actor)",
             params![workspace, from_workspace, name],
             |row| row.get(0),
         )

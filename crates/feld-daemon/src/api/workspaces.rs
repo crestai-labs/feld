@@ -3,7 +3,7 @@ use axum::extract::{Path, State};
 use axum::http::StatusCode;
 
 use crate::store::{AcceptFrom, CreateWorkspace, WorkspaceDeleteError};
-use feld_core::id::{valid_actor_pattern, valid_key};
+use feld_core::id::{valid_key, valid_key_pattern};
 
 use super::AppState;
 use super::auth::{AdminCaller, Caller};
@@ -104,25 +104,25 @@ pub(super) async fn deny_from(
     Ok(Json(WorkspaceResponse { workspace }))
 }
 
-/// The Actors of another Workspace that `workspace` accepts Messages from.
+/// The Actors of other Workspaces that `workspace` accepts Messages from.
 fn accept_from(
     workspace: &str,
     from_workspace: String,
     actor: String,
 ) -> Result<AcceptFrom, ApiError> {
-    if !valid_key(&from_workspace) {
+    if !valid_key_pattern(&from_workspace) {
         return Err(error(
             StatusCode::BAD_REQUEST,
-            "Workspace keys must match ^[a-z0-9][a-z0-9-]*$",
+            "Workspace patterns are Workspace keys, ^[a-z0-9][a-z0-9-]*$, in which `*` stands for any run of characters",
         ));
     }
     if from_workspace == workspace {
         return Err(error(
             StatusCode::BAD_REQUEST,
-            "a Workspace accepts Messages from its own Actors; acceptFrom names another Workspace",
+            "a Workspace accepts Messages from its own Actors; acceptFrom names other Workspaces",
         ));
     }
-    if !valid_actor_pattern(&actor) {
+    if !valid_key_pattern(&actor) {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "Actor patterns are Actor names, ^[a-z0-9][a-z0-9-]*$, in which `*` stands for any run of characters",

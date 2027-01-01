@@ -1,10 +1,12 @@
-"""Workspaces: `GET|POST /v1/workspaces` and `GET|DELETE /v1/workspaces/{workspace}`."""
+"""Workspaces: `/v1/workspaces` and what is under `/v1/workspaces/{workspace}` but its Actors."""
 
 from __future__ import annotations
 
 from .._api.workspace import (
+    allow_workspace_from,
     create_workspace,
     delete_workspace,
+    deny_workspace_from,
     get_workspace,
     list_workspaces,
 )
@@ -31,3 +33,21 @@ class Workspaces(Resource):
     def delete(self, workspace: str) -> Workspace:
         """Soft-deletes the Workspace."""
         return delete_workspace.sync(workspace, client=self._api).workspace
+
+    def allow_from(
+        self, workspace: str, from_workspace: str, actor_pattern: str
+    ) -> Workspace:
+        """Accepts Messages to the Workspace from the Actors of other Workspaces that match;
+        `*` in either pattern matches any run of characters."""
+        return allow_workspace_from.sync(
+            workspace, from_workspace, actor_pattern, client=self._api
+        ).workspace
+
+    def deny_from(
+        self, workspace: str, from_workspace: str, actor_pattern: str
+    ) -> Workspace:
+        """Removes the entry that `allow_from` added; an absent one leaves the Workspace as
+        it is."""
+        return deny_workspace_from.sync(
+            workspace, from_workspace, actor_pattern, client=self._api
+        ).workspace
