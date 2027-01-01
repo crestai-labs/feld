@@ -10,8 +10,9 @@ Feld is an open, harness-agnostic **Agent Loop Control Plane**.
 - `plugins/`: Plugin manifests, and the hooks, monitors, and skills installed into Runtimes
 - `sdk/python/`: the Python SDK, a hand-written client over a private layer generated from the daemon API's OpenAPI definition
 - `web/`: the Web UI. Its tech stack and code conventions are in [`web/README.md`](web/README.md)
+- `website/`: the documentation site (Docusaurus), which reads `docs/`. Its structure is in [`website/README.md`](website/README.md)
 - `docs/spec/`: the source of truth for the spec the implementation satisfies. It consists of concepts (`concepts/`) and design (`design/`). The reading order and precedence are in [`docs/spec/README.md`](docs/spec/README.md)
-- `docs/guide/`: documents for the surfaces through which people and programs touch Feld (Quickstart, CLI, daemon API, Web UI, compatibility, Data & Privacy). They are written and updated with the current implementation as the truth. The daemon API's OpenAPI definition, `docs/guide/daemon-api.openapi.yaml`, is a contract that the `feld-daemon` tests check against the routes
+- `docs/guide/`: documents for the surfaces through which people and programs touch Feld (Quickstart, guides, CLI, daemon API, Web UI, compatibility, Data & Privacy). They are written and updated with the current implementation as the truth. The daemon API's OpenAPI definition, `docs/guide/daemon-api.openapi.yaml`, is a contract that the `feld-daemon` tests check against the routes
 
 Keep the precedence `docs/spec` > implementation > `docs/guide`. When changing `Feld`, check consistency with the higher-ranked artifacts and update them as needed.
 

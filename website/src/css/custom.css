@@ -1,0 +1,80 @@
+/* The blue, ink, and surfaces of the Web UI (web/styles/shell.css). */
+:root {
+  --ifm-color-primary: #2563eb;
+  --ifm-color-primary-dark: #1d4ed8;
+  --ifm-color-primary-darker: #1e40af;
+  --ifm-color-primary-darkest: #1e3a8a;
+  --ifm-color-primary-light: #3b82f6;
+  --ifm-color-primary-lighter: #60a5fa;
+  --ifm-color-primary-lightest: #93c5fd;
+  --ifm-font-color-base: #202224;
+  --ifm-heading-font-weight: 600;
+  --ifm-h1-font-size: 2.25rem;
+  --ifm-code-font-size: 88%;
+  --ifm-navbar-shadow: none;
+  --ifm-footer-background-color: transparent;
+  --site-border: #dde0e4;
+}
+
+html[data-theme="dark"] {
+  --ifm-color-primary: #60a5fa;
+  --ifm-color-primary-dark: #3b82f6;
+  --ifm-color-primary-darker: #3b82f6;
+  --ifm-color-primary-darkest: #2563eb;
+  --ifm-color-primary-light: #74b1fb;
+  --ifm-color-primary-lighter: #93c5fd;
+  --ifm-color-primary-lightest: #bfdbfe;
+  --ifm-background-color: #0e0e0d;
+  --ifm-background-surface-color: #1c1c1b;
+  --ifm-font-color-base: #eeece6;
+  --site-border: #42413c;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--site-border);
+}
+
+.navbar__link--active {
+  font-weight: 600;
+}
+
+.footer {
+  border-top: 1px solid var(--site-border);
+}
+
+.home {
+  padding-block: 4rem;
+}
+
+.home-lead {
+  max-width: 42rem;
+  font-size: 1.2rem;
+}
+
+.home-menus {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.home-menu {
+  padding: 1.25rem;
+  border: 1px solid var(--site-border);
+  border-radius: 8px;
+  color: inherit;
+}
+
+.home-menu:hover {
+  border-color: var(--ifm-color-primary);
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-menu h2 {
+  font-size: 1.15rem;
+}
+
+.home-menu p {
+  margin: 0;
+}

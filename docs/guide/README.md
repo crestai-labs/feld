@@ -1,6 +1,6 @@
 # Guide
 
-This directory holds the documents for the surfaces through which people and programs touch Feld (Quickstart, CLI, daemon API, Python SDK, Web UI, compatibility, Data & Privacy).
+This directory holds the documents for the surfaces through which people and programs touch Feld (Quickstart, guides, CLI, daemon API, Python SDK, Web UI, compatibility, Data & Privacy).
 
 ## Source of truth
 
@@ -12,6 +12,10 @@ When the implementation changes, update the relevant documents to match the actu
 ## Documents
 
 - [Quickstart](quickstart.md): install Feld, attach your Claude Code, and from it start an Agent, send a Message, and run a Job, in about 10 minutes. Also available in [Japanese](quickstart.ja.md) and [Simplified Chinese](quickstart.zh-CN.md).
+- [Declaring Actors](actors.md): declare Agents and Jobs one at a time or from a file.
+- [Sending Messages](messages.md): send a Message, follow it, and receive it in a program.
+- [Running Jobs on a Schedule](schedules.md): declare, check, and pause a Schedule.
+- [Running the daemon](daemon.md): start and stop the daemon, and how its callers authenticate.
 - [Web UI views](webui.md): what the Console, Actor card, Timeline, Now, and Metrics lane draw.
 - [CLI reference](cli.md): the arguments, options, behavior, and output of each `feld` command.
 - [daemon API](daemon-api.md): the rules common to the `feld daemon` HTTP API (authentication, errors, name grammar, soft delete, time ranges, cursors, derived values, SSE).
