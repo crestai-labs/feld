@@ -14,7 +14,7 @@ Output examples show the human-readable output in its non-TTY form. `--json` out
 - [feld uninstall](#feld-uninstall)
 - [feld doctor](#feld-doctor)
 - [daemon](#daemon): [start](#feld-daemon-start) / [status](#feld-daemon-status) / [stop](#feld-daemon-stop) / [restart](#feld-daemon-restart)
-- [workspace](#workspace): [list](#feld-workspace-list) / [create](#feld-workspace-create) / [delete](#feld-workspace-delete) / [get](#feld-workspace-get)
+- [workspace](#workspace): [list](#feld-workspace-list) / [create](#feld-workspace-create) / [delete](#feld-workspace-delete) / [get](#feld-workspace-get) / [allow-from](#feld-workspace-allow-from) / [deny-from](#feld-workspace-deny-from)
 - [actor](#actor): [create](#feld-actor-create) / [update](#feld-actor-update) / [delete](#feld-actor-delete) / [get](#feld-actor-get) / [list](#feld-actor-list) / [start](#feld-actor-start) / [attach](#feld-actor-attach) / [restart](#feld-actor-restart) / [pause](#feld-actor-pause) / [resume](#feld-actor-resume) / [label](#feld-actor-label)
 - [feld diff](#feld-diff)
 - [feld apply](#feld-apply)
@@ -585,10 +585,55 @@ feld workspace get <KEY>
 ```console
 $ feld workspace get research
 Workspace
-  key:        research
-  actors:     3
-  created_at: 2026-09-08T14:03:11+09:00
-  deleted_at: -
+  key:         research
+  actors:      3
+  accept_from: harness/*-leader
+  created_at:  2026-09-08T14:03:11+09:00
+  deleted_at:  -
+```
+
+### feld workspace allow-from
+
+Accept Messages to the Actors of the Workspace given by `--workspace` from Actors of other Workspaces ([acceptFrom](../spec/concepts/glossary.md#workspace)). Only Admin can run it.
+
+```text
+feld workspace allow-from <WORKSPACE/ACTOR>
+```
+
+**Arguments**
+
+- `<WORKSPACE/ACTOR>`: The Actors to accept. Both parts are required, and `*` in either part matches any run of characters, including Workspaces and Actors created later
+
+| Argument | Accepts |
+|---|---|
+| `default/leader` | `leader` of `default` |
+| `default/*` | Every Actor of `default` |
+| `*/leader` | The Actor named `leader` of any Workspace |
+| `*-team/*-leader` | Actors whose name ends in `-leader`, of Workspaces whose key ends in `-team` |
+| `*/*` | Every Actor of every Workspace |
+
+Quote a pattern with `*` so that the shell passes it as is.
+
+```console
+$ feld --workspace research workspace allow-from 'harness/*-leader'
+Workspace accepts Messages from harness/*-leader.
+  key:         research
+  accept_from: harness/*-leader
+```
+
+### feld workspace deny-from
+
+Remove an entry that `allow-from` added, written the same way. Actors that another entry matches are still accepted. Only Admin can run it.
+
+```text
+feld workspace deny-from <WORKSPACE/ACTOR>
+```
+
+```console
+$ feld --workspace research workspace deny-from 'harness/*-leader'
+Workspace acceptFrom no longer has harness/*-leader.
+  key:         research
+  accept_from: -
 ```
 
 ## actor
@@ -641,7 +686,7 @@ feld actor create [OPTIONS] --kind <KIND> <NAME> [-- <COMMAND>...]
 - `--start`: Start a Session after the creation is committed. Default for agent
 - `--no-start`: Do not start a Session. Default for job. Cannot be combined with `--start`
 - `--grant <GRANT>`: [grant](../spec/concepts/glossary.md#grants) that allows the Actor's Sessions to operate on other Actors in the Workspace: `read`, `control`, `manage-agent`, `manage-job`. Can be given multiple times
-- `--accept-from <ACTOR>`: Workspace Actor from which, besides Admin, the Actor accepts Messages. Can be given multiple times. Defaults to every Actor in the Workspace
+- `--accept-from <ACTOR>`: Actor from which, besides Admin, the Actor accepts Messages; `workspace/actor` for an Actor of another Workspace. Can be given multiple times. Defaults to every Actor in the Workspace and every Actor the Workspace accepts
 - [launchSpec options](#launchspec-options)
 
 An agent takes `--runtime` and a job takes `-- <COMMAND>...`; any other combination is rejected without writing the declaration. Only a Job accepts `--cron`, which declares a Schedule. Feld starts a Job with a Schedule from the next tick. Without `--timezone`, the daemon's local timezone is resolved at creation and stored.
@@ -685,7 +730,7 @@ feld actor update [OPTIONS] <ACTOR> [-- <COMMAND>...]
 - `--grant <GRANT>`: grant that replaces all of the Actor's grants: `read`, `control`, `manage-agent`, `manage-job`. Can be given multiple times
 - `--no-grants`: Remove all of the Actor's grants. Cannot be combined with `--grant`
 - `--accept-from <ACTOR>`: Replace all Actors from which Messages are accepted. Can be given multiple times
-- `--no-accept-from`: Return to accepting Messages from every Actor in the Workspace
+- `--no-accept-from`: Return to accepting Messages from every Actor in the Workspace and every Actor the Workspace accepts
 - [launchSpec options](#launchspec-options)
 
 An agent keeps its Runtime and a job keeps its program; an update that gives the other is rejected. Giving any Provider option replaces `providerOptions` entirely, and `--env` replaces `env` entirely. The Schedule keeps `enabled`, and keeps its timezone when `--timezone` is omitted. As with `create`, `--grant` and `--no-grants` are rejected from inside a Session. `--accept-from` replaces acceptFrom entirely with the given Actors, and `--no-accept-from` returns it to omitted.
@@ -1057,7 +1102,7 @@ actors:
 - An Actor takes `name`, `kind` (`agent` or `job`), the launchSpec fields (`runtime`, `runtimeSettings`, `trustWorkdir`, `command`, `workdir`, `env`, `envFile`, `provider`, `node`, `providerOptions`), `schedule` (`cron`, `timezone`, `enabled`), `grants`, and `acceptFrom`. `defaults` takes the launchSpec fields. Unknown fields are refused
 - An Actor's own field overrides the default, and `env` merges per variable. The defaults `runtime`, `runtimeSettings`, and `trustWorkdir` apply only to an Actor that runs a Runtime, and `command` only to one that runs a command
 - `workdir` defaults to the file's directory. A relative `workdir` or `envFile` resolves from the file's directory, and `~/` from `HOME`. The workdir is checked as in `feld actor create`. `provider` defaults to the only installed Execution Provider, `node` to `local`, and the Provider fills the `providerOptions` the file leaves out
-- The file declares each Actor's launchSpec and, for a Job, its Schedule: without `schedule` a Job has no Schedule. `grants`, `acceptFrom`, and a Schedule's `timezone` and `enabled` are kept as they are when left out, and take their defaults on a new Actor: no grants, every Actor of the Workspace accepted, the daemon's timezone, and an enabled Schedule. To state them, write them: `grants: []` removes every grant, `acceptFrom: null` accepts every Actor again, and `enabled: true` resumes a Schedule paused by hand
+- The file declares each Actor's launchSpec and, for a Job, its Schedule: without `schedule` a Job has no Schedule. `grants`, `acceptFrom`, and a Schedule's `timezone` and `enabled` are kept as they are when left out, and take their defaults on a new Actor: no grants, every Actor in the Workspace and every Actor the Workspace accepts, the daemon's timezone, and an enabled Schedule. To state them, write them: `grants: []` removes every grant, `acceptFrom: null` accepts every Actor again, and `enabled: true` resumes a Schedule paused by hand
 - `${VAR}` in a string expands from the environment of the CLI, `$$` writes `$`, and any other `$` stays as written. The expanded value is stored in the launchSpec, so secrets go in the `envFile`. `env` values may be numbers or booleans and read as text
 
 ## session
@@ -1309,7 +1354,7 @@ A Message is addressed to an Actor, not to a Session.
 
 ### feld message send
 
-Sends a Message to an Actor's mailbox. Feld accepts and stores it, and the Message stays `waiting` until a Session of that Actor reads it. The sender is the Actor of the resolved Session token, or Admin if there is none. From inside a Session, a Message can be sent only to Actors in the same Workspace whose [acceptFrom](../spec/concepts/glossary.md#acceptfrom) accepts the sender's Actor.
+Sends a Message to an Actor's mailbox. Feld accepts and stores it, and the Message stays `waiting` until a Session of that Actor reads it. The sender is the Actor of the resolved Session token, or Admin if there is none. From inside a Session, a Message can be sent only to Actors whose [acceptFrom](../spec/concepts/glossary.md#acceptfrom) accepts the sender's Actor, in the same Workspace or in a Workspace that accepts the sender (`feld workspace allow-from`). The sender and recipient of another Workspace are shown by their qualified names `workspace/actor`.
 
 ```text
 feld message send [OPTIONS] <ACTOR> [BODY]
@@ -1393,7 +1438,7 @@ feld message list [OPTIONS]
 
 **Options**
 
-- `--from <ACTOR>`: Limit to Messages sent by this Actor
+- `--from <ACTOR>`: Limit to Messages sent by this Actor; `workspace/actor` for an Actor of another Workspace
 - `--to <ACTOR>`: Limit to Messages addressed to this Actor
 - `--label <LABEL>`: Limit to Messages with this label
 - `--waiting`: Limit to Messages without a read

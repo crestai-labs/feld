@@ -2,10 +2,14 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, Self, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+if TYPE_CHECKING:
+    from .._models.workspace_accept_from import WorkspaceAcceptFrom
+
 
 T = TypeVar("T", bound="Workspace")
 
@@ -17,6 +21,8 @@ class Workspace:
         id (str):
         key (str):
         actor_count (int):
+        accept_from (list[WorkspaceAcceptFrom]): Actors of other Workspaces from which the Workspace's Actors receive
+            Messages. Empty, only Actors in the same Workspace send to them
         created_at (datetime.datetime):
         deleted_at (datetime.datetime | None):
     """
@@ -24,6 +30,7 @@ class Workspace:
     id: str
     key: str
     actor_count: int
+    accept_from: list[WorkspaceAcceptFrom]
     created_at: datetime.datetime
     deleted_at: datetime.datetime | None
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -34,6 +41,11 @@ class Workspace:
         key = self.key
 
         actor_count = self.actor_count
+
+        accept_from = []
+        for accept_from_item_data in self.accept_from:
+            accept_from_item = accept_from_item_data.to_dict()
+            accept_from.append(accept_from_item)
 
         created_at = self.created_at.isoformat()
 
@@ -50,6 +62,7 @@ class Workspace:
                 "id": id,
                 "key": key,
                 "actorCount": actor_count,
+                "acceptFrom": accept_from,
                 "createdAt": created_at,
                 "deletedAt": deleted_at,
             }
@@ -59,12 +72,21 @@ class Workspace:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from .._models.workspace_accept_from import WorkspaceAcceptFrom
+
         d = dict(src_dict)
         id = d.pop("id")
 
         key = d.pop("key")
 
         actor_count = d.pop("actorCount")
+
+        accept_from = []
+        _accept_from = d.pop("acceptFrom")
+        for accept_from_item_data in _accept_from:
+            accept_from_item = WorkspaceAcceptFrom.from_dict(accept_from_item_data)
+
+            accept_from.append(accept_from_item)
 
         created_at = datetime.datetime.fromisoformat(d.pop("createdAt"))
 
@@ -87,6 +109,7 @@ class Workspace:
             id=id,
             key=key,
             actor_count=actor_count,
+            accept_from=accept_from,
             created_at=created_at,
             deleted_at=deleted_at,
         )

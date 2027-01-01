@@ -31,8 +31,8 @@ class CreateActorBody:
             return 400.
         grants (list[Grant] | Unset): Operations on other Actors in the same Workspace that Admin allows the Actor's
             Session
-        accept_from (list[str] | Unset): Names of Actors in the same Workspace from which the Actor receives Messages in
-            addition to Admin
+        accept_from (list[str] | Unset): Actors from which the Actor receives Messages in addition to Admin. The `name`
+            of an Actor in the same Workspace, and `workspace/actor` for an Actor in another Workspace
         declared_in (str | Unset):
         caller (dict[str, Any] | Unset): The caller's own location, obtained by the creating or updating CLI from the
             Provider's `self`. The Provider's `resolve` fills omitted `providerOptions` from it.

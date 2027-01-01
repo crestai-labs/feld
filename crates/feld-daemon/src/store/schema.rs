@@ -24,6 +24,7 @@ const MIGRATIONS: &[(u32, &str)] = &[
     (15, include_str!("sql/migrate/016.sql")),
     (16, include_str!("sql/migrate/017.sql")),
     (17, include_str!("sql/migrate/018.sql")),
+    (18, include_str!("sql/migrate/019.sql")),
 ];
 
 const OLDEST_VERSION: u32 = MIGRATIONS[0].0;

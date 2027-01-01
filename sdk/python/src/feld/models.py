@@ -73,6 +73,7 @@ from ._models import (
     TranscriptView,
     Turn,
     Workspace,
+    WorkspaceAcceptFrom,
 )
 
 
@@ -159,4 +160,5 @@ __all__ = [
     "TranscriptView",
     "Turn",
     "Workspace",
+    "WorkspaceAcceptFrom",
 ]

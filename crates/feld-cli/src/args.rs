@@ -4,9 +4,10 @@ use std::path::PathBuf;
 
 use clap::{Args, Parser, Subcommand};
 use feld_core::home::{FELD_HOME_ENV, FELD_WORKSPACE_ENV};
-use feld_core::id::valid_key;
+use feld_core::id::{valid_key, valid_key_pattern, valid_sender};
 use feld_core::model::{ActorKind, Grant, RecordKind};
 use feld_daemon::api::allowed_host_name;
+use feld_daemon::store::AcceptFrom;
 
 pub const EXIT_CODE_HELP: &str = "Exit codes:
   0  succeeded, or stopped once the reader of stdout closed (`| head`)
@@ -719,6 +720,28 @@ pub enum WorkspaceCommand {
         #[arg(value_name = "KEY")]
         key: String,
     },
+    /// Accept Messages to the Workspace (`--workspace`) from Actors of other Workspaces.
+    ///
+    /// A Session token of a matching Actor then sends to the Actors of the Workspace that
+    /// accept it.
+    #[command(after_help = help_footer(
+        "Examples:\n  feld --workspace team-a workspace allow-from team-b/lead\n  feld --workspace team-a workspace allow-from '*-team/*-lead'"
+    ))]
+    AllowFrom(AcceptFromArgs),
+    /// Remove an entry that `allow-from` added to the Workspace (`--workspace`).
+    ///
+    /// Actors that another entry matches are still accepted.
+    #[command(after_help = help_footer(
+        "Examples:\n  feld --workspace team-a workspace deny-from team-b/lead"
+    ))]
+    DenyFrom(AcceptFromArgs),
+}
+
+#[derive(Debug, Args)]
+pub struct AcceptFromArgs {
+    /// The Actors, as `workspace/actor`; `*` in either part matches any run of characters
+    #[arg(value_name = "WORKSPACE/ACTOR", value_parser = parse_accept_from)]
+    pub from: AcceptFrom,
 }
 
 /// Show how the Actors a declaration file declares differ from the Actors of its Workspace,
@@ -962,8 +985,8 @@ pub struct ActorCreateArgs {
     /// Grant the Actor's Sessions an operation on the other Actors of the Workspace: read, control, manage-agent or manage-job; repeat for more
     #[arg(long = "grant", value_name = "GRANT", value_parser = parse_grant)]
     pub grants: Vec<Grant>,
-    /// Accept Messages only from this Actor of the Workspace, besides the Admin; repeat for more [default: every Actor of the Workspace]
-    #[arg(long = "accept-from", value_name = "ACTOR", value_parser = parse_actor_name)]
+    /// Accept Messages only from this Actor, `workspace/actor` for one of another Workspace, besides the Admin; repeat for more [default: every Actor the Workspace accepts]
+    #[arg(long = "accept-from", value_name = "ACTOR", value_parser = parse_sender)]
     pub accept_from: Vec<String>,
     #[command(flatten)]
     pub launch: LaunchArgs,
@@ -978,7 +1001,7 @@ pub struct ActorCreateArgs {
 /// The Schedule keeps its enabled state and, without `--timezone`, its timezone; a Job without
 /// a Schedule gets one from `--cron`. `--grant` replaces every grant and `--no-grants` removes
 /// them. `--accept-from` replaces the accepted senders and `--no-accept-from` accepts every
-/// Actor of the Workspace again. At least one option is required.
+/// Actor the Workspace accepts again. At least one option is required.
 #[derive(Debug, Args)]
 #[command(after_help = launch_footer(
     "Examples:
@@ -1007,10 +1030,10 @@ pub struct ActorUpdateArgs {
     /// Remove every grant of the Actor
     #[arg(long, conflicts_with = "grants")]
     pub no_grants: bool,
-    /// Actor of the Workspace that replaces the accepted senders, besides the Admin; repeat for more
-    #[arg(long = "accept-from", value_name = "ACTOR", value_parser = parse_actor_name)]
+    /// Actor that replaces the accepted senders, `workspace/actor` for one of another Workspace, besides the Admin; repeat for more
+    #[arg(long = "accept-from", value_name = "ACTOR", value_parser = parse_sender)]
     pub accept_from: Vec<String>,
-    /// Accept Messages from every Actor of the Workspace again
+    /// Accept Messages from every Actor the Workspace accepts again
     #[arg(long, conflicts_with = "accept_from")]
     pub no_accept_from: bool,
     #[command(flatten)]
@@ -1290,7 +1313,7 @@ pub struct MessageTarget {
 
 #[derive(Debug, Args)]
 pub struct MessageListArgs {
-    /// Show only the Messages this Actor sent
+    /// Show only the Messages this Actor sent; `workspace/actor` for an Actor of another Workspace
     #[arg(long, value_name = "ACTOR")]
     pub from: Option<String>,
     /// Show only the Messages addressed to this Actor
@@ -1374,6 +1397,29 @@ pub fn parse_actor_name(value: &str) -> std::result::Result<String, String> {
     valid_key(value)
         .then(|| value.to_owned())
         .ok_or_else(|| "Actor names must match ^[a-z0-9][a-z0-9-]*$".to_owned())
+}
+
+/// The Actors of other Workspaces a Workspace accepts: `workspace/actor`, each part a pattern.
+pub fn parse_accept_from(value: &str) -> std::result::Result<AcceptFrom, String> {
+    value
+        .split_once('/')
+        .filter(|(workspace, actor)| valid_key_pattern(workspace) && valid_key_pattern(actor))
+        .map(|(workspace, actor)| AcceptFrom {
+            workspace: workspace.to_owned(),
+            actor: actor.to_owned(),
+        })
+        .ok_or_else(|| {
+            "must be `workspace/actor`, each part ^[a-z0-9][a-z0-9-]*$ in which `*` stands for any run of characters".to_owned()
+        })
+}
+
+/// An Actor that sends a Message: its name in the Workspace, or `workspace/actor` in another.
+pub fn parse_sender(value: &str) -> std::result::Result<String, String> {
+    valid_sender(value)
+        .then(|| value.to_owned())
+        .ok_or_else(|| {
+            "senders are Actor names, ^[a-z0-9][a-z0-9-]*$, or `workspace/actor` for an Actor of another Workspace".to_owned()
+        })
 }
 
 /// An Actor name, or an Actor ID (`actor_...`).
